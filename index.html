@@ -4,51 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HabitQuest Analytics</title>
+    <title>HabitQuest Analytics | Premium Habit Tracking</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --notion-bg: #ffffff;
-            --notion-text: #37352f;
-            --notion-secondary: #94a3b8;
-            --notion-border: #efefef;
+            --notion-text: #0f172a; /* Slate 900 */
+            --notion-secondary: #64748b; /* Slate 500 */
+            --notion-border: #f1f5f9; /* Slate 100 */
+            --accent-primary: #4f46e5; /* Indigo 600 */
         }
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #fafafa;
+            background-color: #f8fafc; /* Slate 50 */
             color: var(--notion-text);
             -webkit-font-smoothing: antialiased;
+            letter-spacing: -0.01em;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
         .notion-highlight {
-            background-color: #ebf5fe;
-            border-radius: 4px;
-            padding: 0 4px;
+            background-color: #e0e7ff;
+            border-radius: 6px;
+            padding: 2px 6px;
         }
-        .notion-card {
+        .premium-card {
             background: white;
             border: 1px solid var(--notion-border);
-            border-radius: 16px;
-            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 24px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .notion-card:hover {
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
-            transform: translateY(-2px);
+        .premium-card:hover {
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            transform: translateY(-4px);
+            border-color: #e2e8f0;
         }
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
         }
         ::-webkit-scrollbar-track {
             background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #e2e8f0;
-            border-radius: 10px;
+            background: #cbd5e1;
+            border-radius: 20px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #cbd5e1;
+            background: #94a3b8;
         }
         .hide-scrollbar::-webkit-scrollbar {
             display: none;
@@ -57,12 +66,20 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
         }
-        .animate-fade-in {
-            animation: fadeIn 0.4s ease-out forwards;
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes subtleScale {
+            from { transform: scale(0.98); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .animate-enter {
+            animation: subtleScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 <script type="importmap">
